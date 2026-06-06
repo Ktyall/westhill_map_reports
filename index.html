@@ -140,7 +140,7 @@ function equiv(method,subjKey,rit){const yard=(method==='fin')?'spring':'fall',t
 function analyze(stu,method,term){const grade=gNum(stu.grade),subs=[];
   for(const s of SUBJECTS){const rit=stu[s.key];if(rit==null||isNaN(rit))continue;
     const cell=NORM[s.key][term]&&NORM[s.key][term][gLabel(grade)];if(!cell)continue;const norm=cell[0],sd=cell[1];
-    const fill=Math.max(4,Math.min(99,((rit-(norm-sd))/(2*sd))*100));
+    const fill=Math.max(4,Math.min(99,((rit-(norm-2*sd))/(4*sd))*100));
     subs.push({key:s.key,es:s.es,rit,norm,sd,fill,eq:equiv(method,s.key,rit),above:rit>=norm});}
   return{name:stu.name,grade,gradeLabel:gLabel(grade),subs};}
 function firstName(n){return(n||'').split(/[\s,]+/).filter(Boolean)[0]||n;}
